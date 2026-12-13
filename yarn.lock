@@ -1537,7 +1537,7 @@
     tinyglobby "^0.2.17"
     unplugin-utils "^0.3.2"
 
-"@unocss/postcss@^66.10.0":
+"@unocss/postcss@66.10.0":
   version "66.10.0"
   resolved "https://registry.npmmirror.com/@unocss/postcss/-/postcss-66.10.0.tgz#59928a377e0c50476b222f00810173cbb3bb24ae"
   integrity sha512-WC5ei6sjks42iBG18fqv4Wpz1MftHKF+NaFy2nHBZhyDMisdm0Sb4NxZuMamlmMsb3k5spqxzVAYkmJ5ZYnLVg==
@@ -5398,7 +5398,7 @@ universalify@^2.0.0:
   resolved "https://registry.npmmirror.com/universalify/-/universalify-2.0.1.tgz#168efc2180964e6386d061e094df61afe239b18d"
   integrity sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==
 
-unocss@^66.10.0:
+unocss@66.10.0:
   version "66.10.0"
   resolved "https://registry.npmmirror.com/unocss/-/unocss-66.10.0.tgz#11574942c3f5e89284cfd832203b30c47638c550"
   integrity sha512-wrYXTcMT+7s6+KkrTiqDajFfttdTxXcxGwtuk6QagQwwUI6E9nyZjpHpblrV/y8jZSRbhFKQJaYWFRSjV/A3CA==
@@ -5427,7 +5427,7 @@ unpipe@~1.0.0:
   resolved "https://registry.npmmirror.com/unpipe/-/unpipe-1.0.0.tgz#b2bf4ee8514aae6165b4817829d21b2ef49904ec"
   integrity sha512-pjy2bYhSsufwWlKwPc+l3cN7+wuJlK6uz0YdJEOlQDbl6jo/YlPi4mb8agUkVC8BF7V8NuzeyPNqRksA3hztKQ==
 
-unplugin-auto-import@^21.1.0:
+unplugin-auto-import@21.1.0:
   version "21.1.0"
   resolved "https://registry.npmmirror.com/unplugin-auto-import/-/unplugin-auto-import-21.1.0.tgz#b10adf6f9b02c5808023c93d590eb42eec304688"
   integrity sha512-EzrSqWIBulEqCuP7idADXH+tVKYrbwKlR5+r/lOWik0o+Ksny1kitmtryHGNSv7puzzORlcIwT/x2JStiszlHA==
@@ -5447,7 +5447,7 @@ unplugin-utils@^0.3.0, unplugin-utils@^0.3.1, unplugin-utils@^0.3.2:
     pathe "^2.0.3"
     picomatch "^4.0.4"
 
-unplugin-vue-components@^32.1.0:
+unplugin-vue-components@32.1.0:
   version "32.1.0"
   resolved "https://registry.npmmirror.com/unplugin-vue-components/-/unplugin-vue-components-32.1.0.tgz#6381802ff55b72b4664f575e926765f454255b8d"
   integrity sha512-YiUkSxuRjab18XFOrX5VsIxXzccrfmHVGsGeJgSgklb829DQmCy9E4vvDUE4tuvZZdxyFJZX0Oc4TPnnxiiMyg==
