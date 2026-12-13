@@ -2,7 +2,7 @@
 appId: com.zhr.toolbox.app
 
 # 产品名称，用于应用安装后的快捷方式名、菜单名以及窗口默认标题等
-productName: 小张的工具箱
+productName: 工具箱
 
 # 目录配置
 directories:
@@ -26,7 +26,7 @@ asarUnpack:
 # Windows 平台特定配置
 win:
   # 生成的可执行文件名称 (.exe)
-  executableName: 小张的工具箱
+  executableName: 工具箱
   # 额外的资源文件或目录
   extraResources:
     - from: bin/
