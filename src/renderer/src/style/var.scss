@@ -1,8 +1,8 @@
 :root {
   --base-font-color: #3f4254;
   --base-bg-color: #ffffff;
-  --base-app-bg-color: #f7f7f7;
-  --base-border-radius: 0.42rem; //圆角
+  --base-content-bg-color: #f7f7f7;
+  --base-border-radius: 8px; //圆角
   --base-active-color: #3699ff; //选中颜色
   --base-content-bg-color: #eef0f8; //页面背景色
 
@@ -11,7 +11,12 @@
   --base-titlebar-close-color: #f64e60; //标题栏关闭按钮选中色
 
   // 响应式padding
-  --base-padding: 1rem;
+  --base-padding-small: 4px;
+  --base-padding: 8px;
+  --base-padding-large: 16px;
+  --base-gap-small: 4px;
+  --base-gap: 8px;
+  --base-gap-large: 16px;
 
   //边框颜色
   --base-border-color: #d9d9d9;
@@ -64,4 +69,6 @@
   --scrollbar-hover-height: 1rem;
   // 背景颜色
   --background-color: linear-gradient(122.21deg, #f6f9ff 0%, #f5f4ff 100%);
+
+  --title-bar-height: 40px;
 }

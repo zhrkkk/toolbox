@@ -7,10 +7,8 @@ import setupIpc from './ipc'
 
 const readFileAsync = promisify(fs.readFile)
 
-// 应用根路径：开发环境取项目根目录，生产环境取 exe 所在目录
-const appPath = is.dev ? app.getAppPath() : dirname(app.getPath('exe'))
-// 资源目录：开发环境与 appPath 相同，生产环境指向 resources 目录
-const resourcesPath = is.dev ? appPath : join(appPath, 'resources')
+// 应用根路径：开发环境取项目根目录，生产环境取 exe 所在目录 资源目录：开发环境与 appPath 相同，生产环境指向 resources 目录
+const resourcesPath = join(is.dev ? app.getAppPath() : join(dirname(app.getPath('exe')), 'resources'), 'resources')
 
 let win: BrowserWindow | null = null
 let splashWin: BrowserWindow | null = null
@@ -38,7 +36,7 @@ if (!gotTheLock) {
    */
   function createSplashWindow(): void {
     splashWin = new BrowserWindow({
-      icon: join(resourcesPath, 'resources', 'icon.png'),
+      icon: join(resourcesPath,'icon.png'),
       width: 400, // 初始宽度
       height: 300, // 初始高度
       frame: false, // 无边框
@@ -55,21 +53,17 @@ if (!gotTheLock) {
       }
     })
     // 加载一个极简的本地 splash.html 文件
-    const max = 2;
-    const min = 1;
-    const randomNum = Math.floor(Math.random() * (max - min + 1)) + min;
-    if (is.dev && process.env['ELECTRON_RENDERER_URL']) {
-      splashWin.loadURL(`${process.env['ELECTRON_RENDERER_URL']}/splash/${randomNum}.html`)
-    } else {
-      splashWin.loadFile(join(__dirname, `../renderer/splash/${randomNum}.html`))
-    }
+    // const max = 2;
+    // const min = 1;
+    const randomNum = 2; //Math.floor(Math.random() * (max - min + 1)) + min;
+    splashWin.loadFile(join(resourcesPath, 'splash', `${randomNum}.html`))
   }
 
   /**
    * 创建系统托盘
    */
   function createTray(title: string): void {
-    const iconPath = join(resourcesPath, 'resources', 'icon.png')
+    const iconPath = join(resourcesPath,'icon.png')
     tray = new Tray(iconPath)
 
     const contextMenu = Menu.buildFromTemplate([
@@ -115,7 +109,7 @@ if (!gotTheLock) {
     // 动态读取 JSON 配置文件
     let config: any = {}
     try {
-      const jsonPath = join(resourcesPath, 'resources', 'config.json')
+      const jsonPath = join(resourcesPath,'config.json')
       const data = await readFileAsync(jsonPath, 'utf8')
       config = JSON.parse(data)
     } catch (error) {
@@ -124,15 +118,16 @@ if (!gotTheLock) {
 
     // 创建浏览器窗口实例（初始不显示 show: false）
     win = new BrowserWindow({
-      icon: join(resourcesPath, 'resources', 'icon.png'),
-      width: 1024, // 初始宽度
-      height: 768, // 初始高度
-      minWidth: 1024, // 最小宽度
-      minHeight: 768, // 最小高度
+      icon: join(resourcesPath,'icon.png'),
+      width: 800, // 初始宽度
+      height: 600, // 初始高度
+      minWidth: 800, // 最小宽度
+      minHeight: 600, // 最小高度
       show: false, // 隐藏主窗口，等待 ready-to-show 后再显示
       resizable: true, // 可调整大小
-      frame: false, // 无边框
-      transparent: true, // 背景透明
+      frame: true, // 无边框
+      transparent: false, // 背景透明
+      backgroundColor: '#ffffff', // 设置背景色，避免窗口出现瞬间白屏
       titleBarStyle: 'hidden', // 隐藏标题栏
       hasShadow: false, // 显示阴影
       fullscreen: false, // 不全屏

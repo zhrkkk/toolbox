@@ -1,37 +1,37 @@
 <template>
-  <div class="titlebar" @dblclick="setWindow(isMaximized ? 'unmaximize' : 'maximize')">
+  <div class="titlebar drag-flag" @dblclick="setWindow(isMaximized ? 'unmaximize' : 'maximize')">
     <div class="controller-left">
-      <div class="titlebar-logo drag-flag">
+      <div class="titlebar-logo">
         <img style="height: 100%" src="@renderer/assets/logo.svg" alt="logo" />
       </div>
-      <h4 class="drag-flag px-2 h-6 flex items-center justify-center rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300">{{ systemStore.title }}</h4>
+      <h4 class="px-2 h-6 flex items-center justify-center rounded-full bg-gray-200 text-gray-700 hover:bg-gray-300">{{ systemStore.title }}</h4>
     </div>
     <div class="controller-center">
-      <div class="titlebar-btn" @dblclick.stop>
+      <div class="titlebar-btn no-drag-flag" @dblclick.stop>
         <i class="lc:arrow-left"></i>
       </div>
-      <div class="titlebar-btn" @dblclick.stop>
+      <div class="titlebar-btn no-drag-flag" @dblclick.stop>
         <i class="lc:house"></i>
       </div>
-      <div class="titlebar-btn" @dblclick.stop>
+      <div class="titlebar-btn no-drag-flag" @dblclick.stop>
         <i class="lc:arrow-right"></i>
       </div>
     </div>
     <div class="controller-right">
       <!-- 最小化 -->
-      <div class="titlebar-btn" @click.stop="setWindow('minimize')" title="最小化">
+      <div class="titlebar-btn no-drag-flag" @click.stop="setWindow('minimize')" title="最小化">
         <i class="lc:minus"></i>
       </div>
       <!-- 最大化/恢复 -->
       <div
-        class="titlebar-btn"
+        class="titlebar-btn no-drag-flag"
         @click.stop="setWindow(isMaximized ? 'unmaximize' : 'maximize')"
         :title="isMaximized ? '恢复' : '最大化'"
       >
         <i :class="`lc:${isMaximized ? 'minimize' : 'maximize'}`"></i>
       </div>
       <!-- 关闭 -->
-      <div class="titlebar-btn hover:bg-red-500! hover:text-white!" @click.stop="setWindow('hide')" title="关闭">
+      <div class="titlebar-btn no-drag-flag hover:bg-red-500! hover:text-white!" @click.stop="setWindow('hide')" title="关闭">
         <i class="lc:x"></i>
       </div>
     </div>
@@ -88,18 +88,21 @@ watch(
 .drag-flag {
   app-region: drag;
 }
+.no-drag-flag {
+  app-region: no-drag;
+}
 .titlebar {
   user-select: none;
   width: 100%;
-  height: 100%;
   background-color: var(--base-titlebar-bg-color);
   color: var(--base-font-color);
   display: grid;
   align-items: center;
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: 100%;
-  grid-gap: 16px;
-  padding: 4px 8px;
+  grid-gap: var(--base-gap-large);
+  padding: var(--base-padding);
+  height: var(--title-bar-height);
 }
 .titlebar-logo {
   height: 100%;
@@ -113,7 +116,7 @@ watch(
   height: 100%;
   width: 100%;
   justify-content: flex-start;
-  gap: 8px;
+  gap: var(--base-gap);
 }
 .controller-center {
   width: 100%;
@@ -121,7 +124,7 @@ watch(
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--base-gap);
 }
 .controller-right {
   display: flex;
@@ -129,6 +132,6 @@ watch(
   height: 100%;
   width: 100%;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--base-gap);
 }
 </style>

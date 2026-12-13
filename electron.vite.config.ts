@@ -26,5 +26,14 @@ export default defineConfig({
         resolvers: []
       })
     ],
+    // build: {
+    //   rollupOptions: {
+    //     input: {
+    //       index: resolve(__dirname, 'src/renderer/index.html'),
+    //       'splash/1': resolve(__dirname, 'src/renderer/splash/1.html'),
+    //       'splash/2': resolve(__dirname, 'src/renderer/splash/2.html')
+    //     }
+    //   }
+    // }
   }
 })

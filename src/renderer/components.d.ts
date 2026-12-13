@@ -14,8 +14,6 @@ declare module 'vue' {
     Loading: typeof import('./src/components/loading.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
-    TButton: typeof import('tdesign-vue-next')['Button']
-    TConfigProvider: typeof import('tdesign-vue-next')['ConfigProvider']
     Versions: typeof import('./src/components/Versions.vue')['default']
   }
 }
