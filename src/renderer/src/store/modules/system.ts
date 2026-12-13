@@ -6,7 +6,7 @@ export const useSystemStore = defineStore(
   'system',
   {
     state: () => ({
-      title: '工具箱',
+      title: 'toolbox',
       loading: false,
       modalLoading: false,
       progress: 0

@@ -6,3 +6,4 @@ out
 *.log*
 bin/*/
 !bin/*.7z
+release/*

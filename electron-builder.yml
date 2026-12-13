@@ -2,7 +2,7 @@
 appId: com.zhr.toolbox.app
 
 # 产品名称，用于应用安装后的快捷方式名、菜单名以及窗口默认标题等
-productName: 工具箱
+productName: toolbox
 
 # 目录配置
 directories:
@@ -26,11 +26,13 @@ asarUnpack:
 # Windows 平台特定配置
 win:
   # 生成的可执行文件名称 (.exe)
-  executableName: 工具箱
+  executableName: toolbox
   # 额外的资源文件或目录
   extraResources:
     - from: bin/
       to: bin/
+    - from: data/
+      to: data/
 
 # Windows NSIS 安装包格式配置
 nsis:

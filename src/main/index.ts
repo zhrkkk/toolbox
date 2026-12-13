@@ -1,15 +1,15 @@
 import { app, BrowserWindow, Tray, Menu } from 'electron'
 import { electronApp, optimizer, is } from '@electron-toolkit/utils'
-import { join, dirname } from 'node:path'
+import { dirname, join } from 'node:path'
 import fs from 'node:fs'
 import { promisify } from 'node:util'
 import setupIpc from './ipc'
 
 const readFileAsync = promisify(fs.readFile)
 
-// 应用根路径：开发环境取项目根目录，生产环境取 exe 所在目录 资源目录：开发环境与 appPath 相同，生产环境指向 resources 目录
-const resourcesPath = join(is.dev ? app.getAppPath() : join(dirname(app.getPath('exe')), 'resources'), 'resources')
-
+const dataPath = !app.isPackaged
+  ? join(app.getAppPath(), 'data')
+  : join(dirname(app.getPath('exe')), 'resources', 'data')
 let win: BrowserWindow | null = null
 let splashWin: BrowserWindow | null = null
 let tray: Tray | null = null
@@ -36,7 +36,7 @@ if (!gotTheLock) {
    */
   function createSplashWindow(): void {
     splashWin = new BrowserWindow({
-      icon: join(resourcesPath,'icon.png'),
+      icon: join(dataPath, 'images', 'icon.png'),
       width: 400, // 初始宽度
       height: 300, // 初始高度
       frame: false, // 无边框
@@ -55,15 +55,15 @@ if (!gotTheLock) {
     // 加载一个极简的本地 splash.html 文件
     // const max = 2;
     // const min = 1;
-    const randomNum = 2; //Math.floor(Math.random() * (max - min + 1)) + min;
-    splashWin.loadFile(join(resourcesPath, 'splash', `${randomNum}.html`))
+    const randomNum = 2 //Math.floor(Math.random() * (max - min + 1)) + min;
+    splashWin.loadFile(join(dataPath, 'splash', `${randomNum}.html`))
   }
 
   /**
    * 创建系统托盘
    */
   function createTray(title: string): void {
-    const iconPath = join(resourcesPath,'icon.png')
+    const iconPath = join(dataPath, 'images', 'icon.png')
     tray = new Tray(iconPath)
 
     const contextMenu = Menu.buildFromTemplate([
@@ -109,7 +109,7 @@ if (!gotTheLock) {
     // 动态读取 JSON 配置文件
     let config: any = {}
     try {
-      const jsonPath = join(resourcesPath,'config.json')
+      const jsonPath = join(dataPath, 'config.json')
       const data = await readFileAsync(jsonPath, 'utf8')
       config = JSON.parse(data)
     } catch (error) {
@@ -118,7 +118,7 @@ if (!gotTheLock) {
 
     // 创建浏览器窗口实例（初始不显示 show: false）
     win = new BrowserWindow({
-      icon: join(resourcesPath,'icon.png'),
+      icon: join(dataPath, 'images', 'icon.png'),
       width: 800, // 初始宽度
       height: 600, // 初始高度
       minWidth: 800, // 最小宽度
@@ -135,7 +135,7 @@ if (!gotTheLock) {
       webPreferences: {
         preload: join(__dirname, '../preload/index.js'),
         webviewTag: true, // 启用 webview 标签
-        plugins: true, // 启用插件
+        plugins: true // 启用插件
       }
     })
 
@@ -164,15 +164,17 @@ if (!gotTheLock) {
       }
       win?.setTitle(config?.title || '')
 
-      // 销毁 Splash 窗口
-      if (splashWin && !splashWin.isDestroyed()) {
-        splashWin.destroy()
-        splashWin = null
-      }
+      setTimeout(() => {
+        // 销毁 Splash 窗口
+        if (splashWin && !splashWin.isDestroyed()) {
+          splashWin.destroy()
+          splashWin = null
+        }
 
-      // 显示并聚焦主窗口
-      win?.show()
-      win?.focus()
+        // 显示并聚焦主窗口
+        win?.show()
+        win?.focus()
+      }, 3000)
     })
 
     // 关闭逻辑：默认隐藏到托盘；只有触发真正的退出时才销毁窗口
